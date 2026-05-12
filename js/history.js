@@ -45,8 +45,9 @@ function renderSRSQueue() {
     return `<div class="empty-state" style="padding: 1rem;"><p>You're all caught up! 100% on all attempted challenges.</p></div>`;
   }
 
+  const challengeMap = new Map(state.challenges.map(c => [c.id, c]));
   return reviewQueue.map(log => {
-    const challenge = state.challenges.find(c => c.id === log.challengeId);
+    const challenge = challengeMap.get(log.challengeId);
     if (!challenge) return '';
     return `
       <div class="card" style="border-left: 4px solid var(--color-warning); margin-bottom: 0.75rem;">

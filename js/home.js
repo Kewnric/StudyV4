@@ -262,8 +262,9 @@ function renderHomeSRS() {
   if (queue.length === 0) {
     itemsHtml = `<div style="color:var(--text-tertiary); font-size:0.8125rem; text-align:center; padding:1rem;">All caught up! No reviews needed.</div>`;
   } else {
+    const challengeMap = new Map(state.challenges.map(c => [c.id, c]));
     itemsHtml = queue.map(log => {
-      const ch = state.challenges.find(c => c.id === log.challengeId);
+      const ch = challengeMap.get(log.challengeId);
       if (!ch) return '';
       return `
         <div class="home-srs-item" onclick="spaNavigate('browse')">
@@ -291,8 +292,9 @@ function renderRecentActivity() {
   if (recent.length === 0) {
     itemsHtml = `<div style="color:var(--text-tertiary); font-size:0.8125rem; text-align:center; padding:1rem;">No activity yet. Start practicing!</div>`;
   } else {
+    const challengeMap = new Map(state.challenges.map(c => [c.id, c]));
     itemsHtml = recent.map((log, i) => {
-      const ch = state.challenges.find(c => c.id === log.challengeId);
+      const ch = challengeMap.get(log.challengeId);
       const title = ch ? ch.title : 'Unknown';
       const dotClass = log.score >= 100 ? 'perfect' : log.score >= 50 ? 'partial' : 'low';
       const scoreClass = dotClass;

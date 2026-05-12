@@ -302,7 +302,8 @@ function renderBrowseContent() {
         const incomplete = req.requiredChallengeIds.filter(cId => !state.history.some(h => h.challengeId === cId && h.score === 100 && !h.isArchived));
         if (incomplete.length > 0) {
           isLocked = true;
-          const names = incomplete.map(cId => { const c = state.challenges.find(ch => ch.id === cId); return c ? c.title : '???'; });
+          const challengeMap = new Map(state.challenges.map(c => [c.id, c]));
+          const names = incomplete.map(cId => { const c = challengeMap.get(cId); return c ? c.title : '???'; });
           lockMessage = `Complete these programs first: ${names.map(n => '"' + escapeHTML(n) + '"').join(', ')}`;
         }
       } else if (req.reqNodeId) {
